@@ -1,0 +1,4 @@
+openai>=1.50,<3
+python-dotenv>=1.0,<2
+Pillow>=10,<13
+playwright>=1.45,<2
