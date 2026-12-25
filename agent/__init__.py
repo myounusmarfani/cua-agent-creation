@@ -1,1 +1,1 @@
-"""Supervised browser agent."""
+"""ScreenAgent package."""

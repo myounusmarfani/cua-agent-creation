@@ -1,28 +1,18 @@
-# Screen Agent — supervised browser prototype
+# ScreenAgent v2
+A supervised Playwright + OpenRouter public-web research agent.
 
-Python 3.11 or 3.12 recommended. Tested here only with Python syntax compilation, not live API or browser execution.
-
-## Windows
-1. Double-click `setup_windows.bat`.
-2. Edit `.env` (created by setup) and replace the API key and model with your actual OpenRouter key and a currently available image-input model ID. The example model ID is unverified and may not work.
-3. Double-click `run_windows.bat`.
-4. Enter a goal, e.g. `Find and summarize the official Python asyncio documentation.`
-5. Approve each navigation, click and text entry in the terminal. Enter closes the browser after completion.
-
-## Manual setup
-```
-python -m venv .venv
+## Setup (Windows PowerShell)
+```powershell
+cd screenagent_v2
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m playwright install chromium
+Copy-Item .env.example .env
+notepad .env
+python run.py
+python main.py
 ```
-Copy `.env.example` to `.env`, edit it, then run `python main.py`.
+If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` instead of activating, or use Command Prompt `.venv\Scripts\activate.bat`.
 
-## Scope and limitations
-- Dedicated Chromium session, no personal browser profile.
-- Only docs.python.org is allowed; requests to other hosts are blocked.
-- Scroll and reading are automatic; navigation, clicks and filling require terminal approval.
-- No unrestricted desktop control, credentials, form submission, arbitrary code execution, or personal application access.
-- The browser routing rule is a basic restriction, not a hardened security sandbox.
-- Screenshots are sent to OpenRouter; use only non-sensitive pages.
-- Model compatibility, free availability, network, and provider rate limits are not guaranteed.
-- Logs are written to `logs/session.json`; no screenshots or keys are stored there.
+Set your key in `.env`, never share it. Keep USE_VISION=false until a model actually works with image input. Browser sessions are temporary; logs persist under logs/. Logs can contain queries, URLs and labels; do not include private information and delete logs if needed. Google and YouTube may present consent, CAPTCHA, sign-in or other restrictions. Do not bypass them. Public page text is not video audio; this version does not transcribe videos. Free model availability and quotas can change. Exact accessible labels are required. The agent does not post, purchase, log in, submit forms, upload or download files. Domain approvals are session-scoped; redirects to unapproved domains are blocked. This is a supervised research tool, not a hardened security sandbox; use a separate OS account/container for untrusted sites. The code does not verify DNS resolution against private networks, so don't use it on untrusted network configurations. Local unit tests: `python -m unittest discover -s tests`.
